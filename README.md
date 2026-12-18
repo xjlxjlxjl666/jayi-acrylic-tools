@@ -1,118 +1,256 @@
-# Acrylic Trade Toolkit
+# Jayi Acrylic Trade Toolkit
 
-A free, single page calculator set for buyers, sourcing agents and suppliers working with **acrylic board games** and **custom acrylic components** — part weight, material cost, FOB quotation, container loading and unit conversion, all in the browser with no installation.
+Practical calculators for acrylic board games and custom acrylic parts, published by
+[JayiAcrylicGames](https://jayiacrylicgames.com). The toolkit covers acrylic part weight and
+material cost, FOB quotation, container loading and unit conversion.
 
-Live tool: https://xjlxjlxjl666.github.io/jayi-acrylic-tools/
+The maths is implemented once in a shared core and shipped in six builds, so the sales team, the
+workshop and customers all read the same numbers:
 
----
+| Build | Stack | Where |
+| --- | --- | --- |
+| Vanilla web | HTML, CSS, native ES modules, no dependencies | `apps/web` |
+| React | React 18 + Vite 5 | `apps/react` |
+| Vue 3 | Vue 3 + Vite 5, Composition API | `apps/vue3` |
+| Vue 2 | Vue 2.7 + Vite 5, Options API | `apps/vue2` |
+| Flutter | Dart 3 / Flutter 3, one codebase for Windows, Android, iOS and web | `apps/flutter` |
+| Windows desktop | Packaged `.exe` from the Python + tkinter build, or from the Electron shell | `desktop` |
 
-## About the factory
+Static builds of the React, Vue 3 and Vue 2 apps are committed under `site/` so that GitHub Pages
+can serve them without a build step.
 
-**JayiAcrylicGames** (JAYI ACRYLIC INDUSTRY LIMITED) is an acrylic game manufacturer based in Huizhou, Guangdong, China. The company was founded in **2004** and has more than two decades of experience in cutting, polishing, laser engraving, printing and assembling acrylic game products for overseas B2B customers.
+## Live demos
 
-We work as an **OEM / ODM supplier**: customers send artwork, drawings or reference samples, and we handle material selection, prototyping, tooling, mass production, quality inspection and export packing.
+After GitHub Pages is enabled for this repository, the builds are reachable at:
 
-**Factory:** Building 7, Area C, Wanyang Zhongchuang City, Shuangyang Road No.1, Yangqiao Town, Boluo County, Huizhou, Guangdong, China
-**Office:** Room 910, Zhonghui International Building, Jiangbei, Huicheng District, Huizhou, Guangdong, China
-
-Website: **https://jayiacrylicgames.com**
-Email: **games@jayiacrylic.com**
-
-## Products
-
-| Category | Typical items |
+| Build | URL |
 | --- | --- |
-| Acrylic mahjong | Mahjong tile sets, racks, dice, tile trays, travel cases |
-| Board games | Backgammon sets, dominoes, chess and checkers, dice games, custom game boards |
-| Game accessories | Tokens, markers, score pads, card holders, tile stands, inserts |
-| Display & frames | Puzzle frames, photo blocks, display stands, desk accessories |
-| Custom OEM | Laser cut and engraved parts, printed acrylic panels, multi layer laminated pieces, custom packaging |
+| Landing page | `https://xjlxjlxjl666.github.io/jayi-acrylic-tools/` |
+| Vanilla web | `https://xjlxjlxjl666.github.io/jayi-acrylic-tools/apps/web/index.html` |
+| React | `https://xjlxjlxjl666.github.io/jayi-acrylic-tools/site/react/index.html` |
+| Vue 3 | `https://xjlxjlxjl666.github.io/jayi-acrylic-tools/site/vue3/index.html` |
+| Vue 2 | `https://xjlxjlxjl666.github.io/jayi-acrylic-tools/site/vue2/index.html` |
 
-Available material options include clear, coloured, frosted, mirror and glitter acrylic sheet, normally from 2 mm to 20 mm thickness, with laser engraving, UV printing, screen printing or inlay decoration.
+The Flutter and Windows desktop builds are distributed as source and as a released executable; see
+the sections below.
+
+## Repository layout
+
+```
+jayi-acrylic-tools/
+├─ index.html                  Landing page listing every build
+├─ packages/
+│  ├─ core/                    Framework-agnostic calculation core (single source of truth)
+│  │  ├─ src/index.js          Weight, material cost, quotation, container, conversions
+│  │  └─ test/core.test.mjs    Node test runner suite
+│  └─ ui/styles.css            Shared design layer used by the web, React and Vue builds
+├─ apps/
+│  ├─ web/                     Vanilla HTML + ES module build
+│  ├─ react/                   React 18 + Vite
+│  ├─ vue3/                    Vue 3 + Vite
+│  ├─ vue2/                    Vue 2.7 + Vite
+│  └─ flutter/                 Flutter app (Dart core mirrors packages/core)
+├─ desktop/
+│  ├─ python/                  Python + tkinter build, packaged with PyInstaller
+│  └─ electron/                Electron shell around the web build, packaged with electron-builder
+├─ site/                       Committed static output for GitHub Pages (react, vue3, vue2)
+├─ LICENSE                     MIT
+└─ README.md
+```
+
+## Requirements
+
+| Tool | Version | Needed for |
+| --- | --- | --- |
+| Node.js | 18 or newer (20 LTS recommended) | Core tests, React / Vue dev servers, builds, Electron packaging |
+| Python | 3.9 or newer with tkinter | Desktop build and `.exe` packaging |
+| Flutter | 3.13 or newer (Dart 3) | Flutter build only |
+
+The vanilla web build needs nothing but a browser. PyInstaller is installed automatically by the
+packaging script.
+
+## Quick start
+
+```bash
+# from the repository root
+npm install          # install workspace dependencies
+npm test             # run the core calculation tests
+npm run build        # rebuild site/react, site/vue3 and site/vue2
+
+npm run dev:react    # React dev server   -> http://localhost:5173
+npm run dev:vue3     # Vue 3 dev server   -> http://localhost:5174
+npm run dev:vue2     # Vue 2 dev server   -> http://localhost:5175
+```
+
+Open `apps/web/index.html` directly in a browser for the dependency-free build, or open
+`index.html` in the repository root for the landing page that links every build.
+
+## The calculators
+
+### 1. Part weight and material cost
+
+| Step | Formula |
+| --- | --- |
+| Volume per part | `(L / 10) x (W / 10) x (T / 10)` cm³, for L, W, T in mm |
+| Weight per part | `volume x density`, cast PMMA default `1.19 g/cm³` |
+| Total weight | `weight per part x quantity / 1000` kg |
+| Material cost | `total weight x price per kg` |
+
+The form warns when the density leaves the plausible sheet range of `1.15 - 1.22 g/cm³`.
+
+### 2. FOB quotation builder
+
+```
+cost per part = (material + processing + packaging) x (1 + waste%)
+FOB per part  = cost per part x (1 + margin%)
+order value   = FOB per part x quantity
+gross profit  = (FOB per part - cost per part) x quantity
+```
+
+Waste is applied before the margin, so the margin is always measured against the true FOB price.
+
+### 3. Container loading estimate
+
+| Container | Usable volume | Typical payload |
+| --- | --- | --- |
+| 20GP | 28 CBM | 26,000 kg |
+| 40GP | 58 CBM | 26,000 kg |
+| 40HQ | 68 CBM | 26,000 kg |
+
+```
+carton volume = L x W x H / 1,000,000   (CBM, for cm inputs)
+cartons       = floor(usable CBM / carton volume)
+total pieces  = cartons x pieces per carton
+```
+
+The estimate is volume-driven and floors to whole cartons; the weight check only warns, because the
+real payload depends on the carrier and the road limits at destination.
+
+### 4. Unit converter
+
+| Conversion | Factor |
+| --- | --- |
+| mm to inch | `1 inch = 25.4 mm` |
+| kg to lb | `1 kg = 2.2046226218 lb` |
+| CBM to cu ft | `1 CBM = 35.3146667215 cu ft` |
+
+Both directions update as you type in either field.
+
+## Core API (`packages/core`)
+
+```js
+import {
+  ACRYLIC_DENSITY_G_CM3, CONTAINERS, CONTAINER_OPTIONS,
+  partWeight, materialCost, quote, containerLoad, densityHint,
+  mmToInch, inchToMm, kgToLb, lbToKg, cbmToCuFt, cuFtToCbm, round,
+} from '@jayi/acrylic-core';
+
+materialCost({ lengthMm: 120, widthMm: 60, thicknessMm: 5, quantity: 1000, density: 1.19, pricePerKg: 3.2 });
+quote({ materialPerPart: 0.45, processingPerPart: 0.35, packagingPerPart: 0.18, wastePercent: 5, marginPercent: 22, quantity: 1000 });
+containerLoad({ cartonLengthCm: 40, cartonWidthCm: 30, cartonHeightCm: 25, piecesPerCarton: 20, container: '40HQ', weightPerPartG: 100 });
+```
+
+Every build consumes the same formulas. The React, Vue and web builds import `packages/core`
+directly; the Flutter build mirrors the core in `apps/flutter/lib/core.dart`; the desktop build
+mirrors it in `desktop/python/app.py`.
+
+## Windows desktop build
+
+Two packaging routes are provided; both produce a standalone executable.
+
+### Python + tkinter (recommended, offline capable)
+
+```powershell
+cd desktop\python
+python app.py                       # run from source
+powershell -ExecutionPolicy Bypass -File .\build_exe.ps1
+```
+
+The script installs PyInstaller and emits `desktop\python\dist\AcrylicTradeToolkit.exe`, a single
+windowed executable with no runtime to install.
+
+### Electron (wraps the web build)
+
+```powershell
+cd desktop\electron
+npm install
+npm run start                       # run the Electron shell
+npm run dist                        # NSIS installer and portable exe in dist/
+```
+
+The Electron main process serves `apps/web` over a loopback HTTP server instead of using `file://`,
+so ES modules and shared styles load exactly as they do in a browser.
+
+## Flutter build
+
+```bash
+cd apps/flutter
+flutter create . --platforms=windows,android,ios,web   # once, to generate platform folders
+flutter pub get
+flutter run -d windows                                 # or -d chrome, or a connected device
+flutter test                                           # core calculation tests
+flutter build windows --release
+```
+
+Only the Dart sources are committed; platform runner folders are generated locally so the
+repository stays small and does not carry machine-specific build files.
+
+## Testing
+
+```bash
+npm test        # Node test runner, packages/core/test/core.test.mjs
+cd apps/flutter && flutter test
+```
+
+The test suites cover part weight, material cost, waste-before-margin quotation, carton flooring,
+the overload warning and round-trip unit conversions.
+
+## Deployment
+
+GitHub Pages serves this repository from the `main` branch root. The landing page is `index.html`;
+the React, Vue 3 and Vue 2 output is committed under `site/`, and every app is built with a relative
+asset base so it also works from a subdirectory or from disk.
+
+## Contributing
+
+1. Keep new formulas in `packages/core` first, with a test, then wire them into each build.
+2. Match the existing English UI copy and the shared class names in `packages/ui/styles.css`.
+3. Run `npm test` and rebuild `site/` (`npm run build`) before opening a pull request.
+
+## About JayiAcrylicGames
+
+JAYI ACRYLIC INDUSTRY LIMITED has produced acrylic games since 2004, working with importers,
+distributors and game brands on OEM and ODM projects.
+
+- Products: acrylic mahjong sets, board games, game pieces and accessories, display stands and
+  picture frames, fully custom acrylic components.
+- Capabilities: cutting, laser engraving, polishing, printing and colour matching, retail-ready
+  packaging and export documentation.
+- Website: [jayiacrylicgames.com](https://jayiacrylicgames.com)
+- Email: [games@jayiacrylic.com](mailto:games@jayiacrylic.com)
+- Factory: Yangqiao, Boluo County, Huizhou, Guangdong, China
+- Office: Zhonghui International Building, Jiangbei, Huizhou, Guangdong, China
 
 ## FAQ
 
-**1. Are you a factory or a trading company?**
-We are a manufacturer. Our own production is in Boluo County, Huizhou, Guangdong, and we have been running acrylic game production since 2004. You are welcome to visit the factory or ask for a video tour.
+**Are the figures a binding quotation?**
+No. Every build states that results are indicative planning values. Density, sheet price, packaging
+cost and container capacity vary by order, so confirm the final offer with the sales team.
 
-**2. What is your minimum order quantity?**
-MOQ depends on the item, the material and how much customization is involved. Small trial orders are possible for standard items, while fully custom designs need a larger run to cover setup. Send us the item and the quantity you have in mind and we will confirm the exact MOQ.
+**Can I use the toolkit in my own quotation flow?**
+Yes. The code is MIT licensed. Fork it, replace the density and capacity defaults with your own, and
+keep the JayiAcrylicGames attribution in the footer.
 
-**3. Can you produce our own design, logo and packaging?**
-Yes. We work as an OEM supplier: your artwork, logo, colour matching, tile layout, rules sheet and retail box can all be customized. Files in AI, PDF, CDR or high resolution PNG are the most convenient for us.
+**Which build should I use?**
+The vanilla web build for a quick quote on any machine, the React or Vue builds if you want to embed
+the calculators in an existing app, the Flutter build for mobile, and the Windows executable for the
+office desktops where nothing else is installed.
 
-**4. What information do you need to quote?**
-Product photo or drawing, size and thickness, material and colour, quantity, logo or printing requirement, packaging requirement and the destination port. With those details we can normally come back with a quotation and a lead time.
-
-**5. Do you provide samples before mass production?**
-Yes. For standard items we can send existing samples, and for custom projects we make a pre-production sample for your approval before the bulk run starts.
-
-**6. How do you ship, and which terms do you work on?**
-We quote EXW, FOB (usually Shenzhen or Guangzhou) and CIF. Shipments go by sea for bulk orders, by air or express for samples and small urgent orders. Packing is export carton with inner protection; palletizing and retail-ready packing are available on request.
-
-**7. How do I contact you?**
-Email **games@jayiacrylic.com** or visit **https://jayiacrylicgames.com**. Please include the item, quantity and destination so we can reply with a useful quote.
-
-## What the tool does
-
-The page `index.html` contains four independent calculators. Everything runs locally in the browser — no data is uploaded anywhere.
-
-### 1. Part weight and material cost
-Input length, width and thickness in millimetres, the quantity, the acrylic density and the material price per kilogram.
-
-- Volume per part (cm³) = (L ÷ 10) × (W ÷ 10) × (T ÷ 10)
-- Weight per part (g) = volume × density (cast PMMA is normally 1.19–1.20 g/cm³)
-- Total weight (kg) and material cost (USD) follow from quantity and price per kilogram
-
-Useful for checking freight weight, carton weight limits and raw material budgets before a quote is issued.
-
-### 2. FOB quotation builder
-Input material cost per part, processing cost per part, packaging cost per part, a waste and scrap percentage, the target margin and the order quantity.
-
-- Cost per part = (material + processing + packaging) × (1 + waste %)
-- FOB price per part = cost per part × (1 + margin %)
-- Order value and gross profit are calculated from the quantity
-
-This is a quick sanity check on whether a quoted price still leaves a margin after scrap, packing and freight prep.
-
-### 3. Container loading estimate
-Input the export carton dimensions in centimetres, the pieces per carton and the container type. Usable capacities used: 20GP ≈ 28 CBM, 40GP ≈ 58 CBM, 40HQ ≈ 68 CBM.
-
-- Carton volume (CBM) = L × W × H ÷ 1,000,000
-- Cartons per container = usable capacity ÷ carton volume, rounded down
-- Total pieces = cartons × pieces per carton
-
-If you also enter the weight per part, the tool reports the estimated cargo tonnage and warns when it passes a typical ~26 t payload.
-
-### 4. Unit converter
-Two-way conversion for length (mm ↔ inch), weight (kg ↔ lb) and volume (CBM ↔ cubic feet). Type in either field and the other side updates.
-
-### Notes
-All results are indicative planning figures. Actual density varies slightly between cast and extruded sheet, container capacity depends on the carrier and the loading pattern, and material prices move with the market. Please treat the output as an estimate and confirm the final offer with our sales team.
-
-## Usage
-
-Open `index.html` in any modern browser, or use the hosted version:
-
-```
-https://xjlxjlxjl666.github.io/jayi-acrylic-tools/
-```
-
-No build step, no dependencies, no tracking. The page can also be saved and opened offline, or embedded in an intranet page.
-
-## Repository contents
-
-```
-index.html   the toolkit (self contained HTML, CSS and JavaScript)
-README.md    this document
-```
+**Do I need to install anything to open the online builds?**
+No. The published Pages builds are static; the browser is enough.
 
 ## License
 
-MIT. You are free to use, copy and modify the code.
+MIT. See [LICENSE](LICENSE).
 
----
-
-Developed by the **JayiAcrylicGames** team.
-
-https://jayiacrylicgames.com · games@jayiacrylic.com
+Developed by the JayiAcrylicGames team.
