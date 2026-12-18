@@ -21,7 +21,7 @@ can serve them without a build step.
 
 ## Live demos
 
-After GitHub Pages is enabled for this repository, the builds are reachable at:
+The builds are published through GitHub Pages:
 
 | Build | URL |
 | --- | --- |
@@ -31,8 +31,15 @@ After GitHub Pages is enabled for this repository, the builds are reachable at:
 | Vue 3 | `https://xjlxjlxjl666.github.io/jayi-acrylic-tools/site/vue3/index.html` |
 | Vue 2 | `https://xjlxjlxjl666.github.io/jayi-acrylic-tools/site/vue2/index.html` |
 
-The Flutter and Windows desktop builds are distributed as source and as a released executable; see
-the sections below.
+## Downloadable builds
+
+| Build | Package | Link |
+| --- | --- | --- |
+| Windows 10/11 (64-bit) | Portable single-file `.exe`, no installation and no Python required | [v2.0.0 release](https://github.com/xjlxjlxjl666/jayi-acrylic-tools/releases/tag/v2.0.0) |
+| Flutter | Source project in `apps/flutter` | `flutter build windows --release` |
+
+The Flutter and Windows desktop builds are also kept in the repository as source; see the sections
+below.
 
 ## Repository layout
 
