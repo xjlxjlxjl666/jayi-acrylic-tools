@@ -1,0 +1,32 @@
+{
+  "name": "jayi-acrylic-tools",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Acrylic export toolkit by JayiAcrylicGames - one calculation core, six front ends (vanilla web, React, Vue 2, Vue 3, Flutter, Windows desktop).",
+  "license": "MIT",
+  "author": "JayiAcrylicGames <games@jayiacrylic.com>",
+  "homepage": "https://jayiacrylicgames.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xjlxjlxjl666/jayi-acrylic-tools.git"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/react",
+    "apps/vue3",
+    "apps/vue2"
+  ],
+  "scripts": {
+    "test": "npm run test -w @jayi/acrylic-core",
+    "dev:react": "npm run dev -w @jayi/app-react",
+    "dev:vue3": "npm run dev -w @jayi/app-vue3",
+    "dev:vue2": "npm run dev -w @jayi/app-vue2",
+    "build": "npm run build:react && npm run build:vue3 && npm run build:vue2",
+    "build:react": "npm run build -w @jayi/app-react",
+    "build:vue3": "npm run build -w @jayi/app-vue3",
+    "build:vue2": "npm run build -w @jayi/app-vue2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
