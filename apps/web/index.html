@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acrylic Trade Toolkit - Vanilla Web | JayiAcrylicGames</title>
+  <meta name="description" content="Vanilla JavaScript build of the Jayi Acrylic Trade Toolkit: acrylic part weight, material cost, FOB quotation, container loading and unit conversion.">
+  <link rel="stylesheet" href="../../packages/ui/styles.css">
+</head>
+<body>
+
+<div class="topbar">
+  <a class="brand" href="../../index.html"><span class="mark"></span> JayiAcrylicGames</a>
+  <nav class="topnav">
+    <a href="../../index.html">All builds</a>
+    <a href="https://jayiacrylicgames.com" target="_blank" rel="noopener">Website</a>
+    <a href="mailto:games@jayiacrylic.com">Contact</a>
+    <a href="https://github.com/xjlxjlxjl666/jayi-acrylic-tools" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</div>
+
+<header class="hero">
+  <div class="badge">Vanilla web build &middot; no dependencies</div>
+  <h1>Acrylic Trade Toolkit</h1>
+  <p>Weight and material cost, FOB quotation, container loading and unit conversion for acrylic board games and custom acrylic parts. This build is plain HTML, CSS and ES modules - nothing to install.</p>
+  <div class="chips">
+    <span class="chip active">Vanilla web</span>
+    <span class="chip">React</span>
+    <span class="chip">Vue 2</span>
+    <span class="chip">Vue 3</span>
+    <span class="chip">Flutter</span>
+    <span class="chip">Windows desktop</span>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="card">
+    <h2><span class="n">01</span> Part weight &amp; material cost</h2>
+    <p class="hint">Volume = L &times; W &times; T. Weight = volume &times; density; cast PMMA is normally 1.19-1.20 g/cm&sup3;.</p>
+    <div class="field-grid">
+      <div><label for="w-l">Length (mm)</label><input id="w-l" type="number" min="0" step="0.1" value="120"></div>
+      <div><label for="w-w">Width (mm)</label><input id="w-w" type="number" min="0" step="0.1" value="60"></div>
+      <div><label for="w-t">Thickness (mm)</label><input id="w-t" type="number" min="0" step="0.1" value="5"></div>
+      <div><label for="w-q">Quantity (pcs)</label><input id="w-q" type="number" min="0" step="1" value="1000"></div>
+      <div><label for="w-d">Density (g/cm&sup3;)</label><input id="w-d" type="number" min="0" step="0.01" value="1.19"></div>
+      <div><label for="w-p">Acrylic price (USD/kg)</label><input id="w-p" type="number" min="0" step="0.1" value="3.2"></div>
+    </div>
+    <div class="out">
+      <div><span class="k">Volume / part</span><span class="v" id="o-vol">-</span></div>
+      <div><span class="k">Weight / part</span><span class="v" id="o-unitg">-</span></div>
+      <div><span class="k">Total weight</span><span class="v" id="o-totkg">-</span></div>
+      <div><span class="k">Material cost</span><span class="v" id="o-matcost">-</span></div>
+      <div><span class="k">Material / part</span><span class="v" id="o-matunit">-</span></div>
+    </div>
+    <p class="warn" id="w-warn"></p>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">02</span> FOB quotation builder</h2>
+    <p class="hint">Cost / part = (material + processing + packaging) &times; (1 + waste). FOB / part adds the target margin.</p>
+    <div class="field-grid">
+      <div><label for="q-mat">Material / part (USD)</label><input id="q-mat" type="number" min="0" step="0.01" value="0.45"></div>
+      <div><label for="q-proc">Processing / part (USD)</label><input id="q-proc" type="number" min="0" step="0.01" value="0.35"></div>
+      <div><label for="q-pack">Packaging / part (USD)</label><input id="q-pack" type="number" min="0" step="0.01" value="0.18"></div>
+      <div><label for="q-waste">Waste &amp; scrap (%)</label><input id="q-waste" type="number" min="0" step="0.5" value="5"></div>
+      <div><label for="q-margin">Target margin (%)</label><input id="q-margin" type="number" min="0" step="0.5" value="22"></div>
+      <div><label for="q-qty">Order quantity (pcs)</label><input id="q-qty" type="number" min="0" step="1" value="1000"></div>
+    </div>
+    <div class="out">
+      <div><span class="k">Cost / part</span><span class="v" id="o-cost">-</span></div>
+      <div><span class="k">FOB price / part</span><span class="v" id="o-fob">-</span></div>
+      <div><span class="k">Order value</span><span class="v" id="o-order">-</span></div>
+      <div><span class="k">Gross profit</span><span class="v" id="o-profit">-</span></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">03</span> Container loading estimate</h2>
+    <p class="hint">Usable capacity used: 20GP &asymp; 28 CBM, 40GP &asymp; 58 CBM, 40HQ &asymp; 68 CBM.</p>
+    <div class="field-grid">
+      <div><label for="c-l">Carton L (cm)</label><input id="c-l" type="number" min="0" step="0.1" value="40"></div>
+      <div><label for="c-w">Carton W (cm)</label><input id="c-w" type="number" min="0" step="0.1" value="30"></div>
+      <div><label for="c-h">Carton H (cm)</label><input id="c-h" type="number" min="0" step="0.1" value="25"></div>
+      <div><label for="c-n">Pieces / carton</label><input id="c-n" type="number" min="0" step="1" value="20"></div>
+      <div>
+        <label for="c-type">Container</label>
+        <select id="c-type"></select>
+      </div>
+      <div><label for="c-pw">Weight / part (g, optional)</label><input id="c-pw" type="number" min="0" step="0.1" value="0"></div>
+    </div>
+    <div class="out">
+      <div><span class="k">Carton volume</span><span class="v" id="o-cbm">-</span></div>
+      <div><span class="k">Cartons</span><span class="v" id="o-cartons">-</span></div>
+      <div><span class="k">Total pieces</span><span class="v" id="o-pieces">-</span></div>
+      <div><span class="k">Cargo weight</span><span class="v" id="o-cargo">-</span></div>
+    </div>
+    <p class="warn" id="c-warn"></p>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">04</span> Unit converter</h2>
+    <p class="hint">Type in either field and the other side updates.</p>
+    <div class="conv">
+      <div>
+        <label>Length</label>
+        <div class="row"><input id="u-mm" type="number" step="0.01" placeholder="mm"><span>mm</span></div>
+        <div class="row" style="margin-top:8px"><input id="u-in" type="number" step="0.001" placeholder="inch"><span>in</span></div>
+      </div>
+      <div>
+        <label>Weight</label>
+        <div class="row"><input id="u-kg" type="number" step="0.001" placeholder="kg"><span>kg</span></div>
+        <div class="row" style="margin-top:8px"><input id="u-lb" type="number" step="0.001" placeholder="lb"><span>lb</span></div>
+      </div>
+      <div>
+        <label>Volume</label>
+        <div class="row"><input id="u-cbm" type="number" step="0.0001" placeholder="CBM"><span>CBM</span></div>
+        <div class="row" style="margin-top:8px"><input id="u-cft" type="number" step="0.01" placeholder="cu ft"><span>ft&sup3;</span></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="foot-links">
+    <a href="https://jayiacrylicgames.com" target="_blank" rel="noopener">jayiacrylicgames.com</a>
+    <a href="mailto:games@jayiacrylic.com">games@jayiacrylic.com</a>
+    <a href="../../index.html">All builds</a>
+  </div>
+  <div>Acrylic board games, custom game pieces and OEM projects since 2004.</div>
+  <p class="note">Figures are indicative planning values only. Density, material price, packaging and container capacity vary - confirm the final offer with our sales team. Developed by the JayiAcrylicGames team.</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
