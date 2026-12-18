@@ -1,0 +1,3 @@
+# The desktop build has no runtime dependencies beyond the Python standard library (tkinter).
+# PyInstaller is only needed when packaging the standalone .exe.
+pyinstaller>=6.11
