@@ -206,7 +206,7 @@ repository stays small and does not carry machine-specific build files.
 
 ```bash
 npm test        # Node test runner, packages/core/test/core.test.mjs
-cd apps/flutter && flutter test
+cd apps/flutter && flutter analyze && flutter test
 ```
 
 The test suites cover part weight, material cost, waste-before-margin quotation, carton flooring,
