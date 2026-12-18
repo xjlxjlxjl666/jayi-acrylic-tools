@@ -1,0 +1,30 @@
+{
+  "name": "@jayi/acrylic-core",
+  "version": "2.0.0",
+  "description": "Framework-agnostic calculation core for the Jayi Acrylic Trade Toolkit (weight, material cost, FOB quotation, container loading, unit conversion).",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "keywords": [
+    "acrylic",
+    "export",
+    "quotation",
+    "container",
+    "calculator"
+  ],
+  "license": "MIT",
+  "author": "JayiAcrylicGames",
+  "homepage": "https://jayiacrylicgames.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xjlxjlxjl666/jayi-acrylic-tools.git"
+  }
+}
