@@ -457,19 +457,19 @@ class _ToolkitPageState extends State<ToolkitPage> {
   }
 
   Widget footer() {
-    return Column(
+    return const Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Wrap(
           spacing: 16,
           children: [
-            Text(brandSite, style: const TextStyle(fontSize: 11.5, color: Color(0xFF4ADE80))),
-            Text(contactMail, style: const TextStyle(fontSize: 11.5, color: Color(0xFF4ADE80))),
-            Text(repoUrl, style: const TextStyle(fontSize: 11.5, color: Color(0xFF8B949E))),
+            Text(brandSite, style: TextStyle(fontSize: 11.5, color: Color(0xFF4ADE80))),
+            Text(contactMail, style: TextStyle(fontSize: 11.5, color: Color(0xFF4ADE80))),
+            Text(repoUrl, style: TextStyle(fontSize: 11.5, color: Color(0xFF8B949E))),
           ],
         ),
-        const SizedBox(height: 8),
-        const Text(
+        SizedBox(height: 8),
+        Text(
           'Figures are indicative planning values only. Density, material price, packaging and '
           'container capacity vary - confirm the final offer with our sales team. '
           'Developed by the JayiAcrylicGames team.',
