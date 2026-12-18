@@ -1,0 +1,49 @@
+{
+  "name": "@jayi/desktop-electron",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Windows desktop (Electron) build of the Jayi Acrylic Trade Toolkit.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis portable"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.jayiacrylicgames.acrylictoolkit",
+    "productName": "Acrylic Trade Toolkit",
+    "copyright": "Copyright (c) 2026 JayiAcrylicGames",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.js",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../../apps",
+        "to": "static/apps"
+      },
+      {
+        "from": "../../packages",
+        "to": "static/packages"
+      }
+    ],
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Acrylic Trade Toolkit"
+    }
+  }
+}
