@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acrylic Trade Toolkit | JayiAcrylicGames</title>
+<meta name="description" content="Free acrylic export toolkit by JayiAcrylicGames: part weight and material cost, FOB quotation builder, container loading estimate and unit conversion.">
+<style>
+  :root{
+    --bg:#0d1b26;
+    --panel:#13293a;
+    --panel-2:#173244;
+    --line:#26485e;
+    --text:#e8f1f6;
+    --muted:#93aec0;
+    --accent:#2fb3a6;
+    --accent-2:#f0b429;
+    --out:#0a1620;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:radial-gradient(1200px 600px at 20% -10%, #17384c 0%, var(--bg) 55%) no-repeat, var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  header{
+    padding:56px 24px 32px;
+    text-align:center;
+    border-bottom:1px solid var(--line);
+  }
+  .badge{
+    display:inline-block;
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+    border:1px solid var(--accent);
+    border-radius:999px;
+    padding:4px 12px;
+    margin-bottom:18px;
+  }
+  h1{
+    font-size:clamp(26px,4vw,40px);
+    margin:0 0 12px;
+    letter-spacing:-.02em;
+  }
+  .sub{
+    max-width:720px;
+    margin:0 auto;
+    color:var(--muted);
+    font-size:16px;
+  }
+  main{
+    max-width:1080px;
+    margin:0 auto;
+    padding:40px 24px 64px;
+    display:grid;
+    gap:24px;
+  }
+  .card{
+    background:linear-gradient(180deg,var(--panel-2),var(--panel));
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:24px;
+  }
+  .card h2{
+    margin:0 0 4px;
+    font-size:19px;
+    display:flex;
+    gap:10px;
+    align-items:baseline;
+  }
+  .card h2 .n{
+    color:var(--accent-2);
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:.1em;
+  }
+  .hint{
+    margin:0 0 18px;
+    color:var(--muted);
+    font-size:13.5px;
+  }
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+    gap:14px;
+  }
+  label{
+    display:block;
+    font-size:12.5px;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:6px;
+  }
+  input,select{
+    width:100%;
+    padding:10px 12px;
+    border-radius:9px;
+    border:1px solid var(--line);
+    background:var(--out);
+    color:var(--text);
+    font-size:15px;
+    font-variant-numeric:tabular-nums;
+    outline:none;
+  }
+  input:focus,select:focus{border-color:var(--accent)}
+  .out{
+    margin-top:18px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:12px;
+  }
+  .out div{
+    background:var(--out);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:12px 14px;
+  }
+  .out span.k{
+    display:block;
+    font-size:11.5px;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:4px;
+  }
+  .out span.v{
+    font-size:19px;
+    font-weight:600;
+    font-variant-numeric:tabular-nums;
+  }
+  .out span.v small{font-size:12px;color:var(--muted);font-weight:400;margin-left:4px}
+  .warn{
+    margin-top:12px;
+    font-size:13px;
+    color:var(--accent-2);
+    min-height:18px;
+  }
+  .conv{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:14px;
+  }
+  .conv .row{display:flex;gap:8px;align-items:center}
+  .conv .row input{flex:1}
+  .conv .row span{color:var(--muted);font-size:13px;min-width:34px}
+  footer{
+    border-top:1px solid var(--line);
+    padding:36px 24px 56px;
+    text-align:center;
+    color:var(--muted);
+    font-size:14px;
+  }
+  footer a{color:var(--accent);text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  .foot-links{margin-bottom:14px;font-size:15px}
+  .foot-links a{margin:0 10px}
+  .note{
+    max-width:760px;
+    margin:20px auto 0;
+    font-size:12.5px;
+    color:#6f8898;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">Acrylic board games &amp; custom components</div>
+  <h1>Acrylic Trade Toolkit</h1>
+  <p class="sub">Weight and material cost, FOB quotation, container loading and unit conversion &mdash; a free calculator set for buyers and suppliers working with acrylic board games and custom acrylic parts.</p>
+</header>
+
+<main>
+
+  <!-- 1 -->
+  <section class="card">
+    <h2><span class="n">01</span> Part weight &amp; material cost</h2>
+    <p class="hint">Volume = L &times; W &times; T. Part weight = volume &times; acrylic density (cast PMMA is normally 1.19&ndash;1.20 g/cm&sup3;).</p>
+    <div class="grid">
+      <div>
+        <label for="w-l">Length (mm)</label>
+        <input id="w-l" type="number" min="0" step="0.1" value="120">
+      </div>
+      <div>
+        <label for="w-w">Width (mm)</label>
+        <input id="w-w" type="number" min="0" step="0.1" value="60">
+      </div>
+      <div>
+        <label for="w-t">Thickness (mm)</label>
+        <input id="w-t" type="number" min="0" step="0.1" value="5">
+      </div>
+      <div>
+        <label for="w-q">Quantity (pcs)</label>
+        <input id="w-q" type="number" min="0" step="1" value="1000">
+      </div>
+      <div>
+        <label for="w-d">Density (g/cm&sup3;)</label>
+        <input id="w-d" type="number" min="0" step="0.01" value="1.19">
+      </div>
+      <div>
+        <label for="w-p">Acrylic price (USD/kg)</label>
+        <input id="w-p" type="number" min="0" step="0.1" value="3.2">
+      </div>
+    </div>
+    <div class="out">
+      <div><span class="k">Volume / part</span><span class="v" id="o-vol">-<small>cm&sup3;</small></span></div>
+      <div><span class="k">Weight / part</span><span class="v" id="o-unitg">-<small>g</small></span></div>
+      <div><span class="k">Total weight</span><span class="v" id="o-totkg">-<small>kg</small></span></div>
+      <div><span class="k">Material cost</span><span class="v" id="o-matcost">-<small>USD</small></span></div>
+      <div><span class="k">Material / part</span><span class="v" id="o-matunit">-<small>USD</small></span></div>
+    </div>
+    <p class="warn" id="w-warn"></p>
+  </section>
+
+  <!-- 2 -->
+  <section class="card">
+    <h2><span class="n">02</span> FOB quotation builder</h2>
+    <p class="hint">Cost per part = (material + processing + packaging) &times; (1 + waste). FOB price per part adds your target margin on top.</p>
+    <div class="grid">
+      <div>
+        <label for="q-mat">Material / part (USD)</label>
+        <input id="q-mat" type="number" min="0" step="0.01" value="0.45">
+      </div>
+      <div>
+        <label for="q-proc">Processing / part (USD)</label>
+        <input id="q-proc" type="number" min="0" step="0.01" value="0.35">
+      </div>
+      <div>
+        <label for="q-pack">Packaging / part (USD)</label>
+        <input id="q-pack" type="number" min="0" step="0.01" value="0.18">
+      </div>
+      <div>
+        <label for="q-waste">Waste &amp; scrap (%)</label>
+        <input id="q-waste" type="number" min="0" step="0.5" value="5">
+      </div>
+      <div>
+        <label for="q-margin">Target margin (%)</label>
+        <input id="q-margin" type="number" min="0" step="0.5" value="22">
+      </div>
+      <div>
+        <label for="q-qty">Order quantity (pcs)</label>
+        <input id="q-qty" type="number" min="0" step="1" value="1000">
+      </div>
+    </div>
+    <div class="out">
+      <div><span class="k">Cost / part</span><span class="v" id="o-cost">-<small>USD</small></span></div>
+      <div><span class="k">FOB price / part</span><span class="v" id="o-fob">-<small>USD</small></span></div>
+      <div><span class="k">Order value</span><span class="v" id="o-order">-<small>USD</small></span></div>
+      <div><span class="k">Gross profit</span><span class="v" id="o-profit">-<small>USD</small></span></div>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="card">
+    <h2><span class="n">03</span> Container loading estimate</h2>
+    <p class="hint">Volume based estimate with usable capacities: 20GP &asymp; 28 CBM, 40GP &asymp; 58 CBM, 40HQ &asymp; 68 CBM. Always confirm with your forwarder.</p>
+    <div class="grid">
+      <div>
+        <label for="c-l">Carton L (cm)</label>
+        <input id="c-l" type="number" min="0" step="0.1" value="40">
+      </div>
+      <div>
+        <label for="c-w">Carton W (cm)</label>
+        <input id="c-w" type="number" min="0" step="0.1" value="30">
+      </div>
+      <div>
+        <label for="c-h">Carton H (cm)</label>
+        <input id="c-h" type="number" min="0" step="0.1" value="25">
+      </div>
+      <div>
+        <label for="c-n">Pieces / carton</label>
+        <input id="c-n" type="number" min="0" step="1" value="20">
+      </div>
+      <div>
+        <label for="c-type">Container</label>
+        <select id="c-type">
+          <option value="28">20GP (28 CBM)</option>
+          <option value="58">40GP (58 CBM)</option>
+          <option value="68" selected>40HQ (68 CBM)</option>
+        </select>
+      </div>
+      <div>
+        <label for="c-pw">Weight / part (g, optional)</label>
+        <input id="c-pw" type="number" min="0" step="0.1" value="0">
+      </div>
+    </div>
+    <div class="out">
+      <div><span class="k">Carton volume</span><span class="v" id="o-cbm">-<small>CBM</small></span></div>
+      <div><span class="k">Cartons</span><span class="v" id="o-cartons">-<small>ctns</small></span></div>
+      <div><span class="k">Total pieces</span><span class="v" id="o-pieces">-<small>pcs</small></span></div>
+      <div><span class="k">Cargo weight</span><span class="v" id="o-cargo">-<small>t</small></span></div>
+    </div>
+    <p class="warn" id="c-warn"></p>
+  </section>
+
+  <!-- 4 -->
+  <section class="card">
+    <h2><span class="n">04</span> Unit converter</h2>
+    <p class="hint">Type in either field, the other side updates automatically.</p>
+    <div class="conv">
+      <div>
+        <label>Length</label>
+        <div class="row">
+          <input id="u-mm" type="number" step="0.01" placeholder="mm">
+          <span>mm</span>
+        </div>
+        <div class="row" style="margin-top:8px">
+          <input id="u-in" type="number" step="0.001" placeholder="inch">
+          <span>in</span>
+        </div>
+      </div>
+      <div>
+        <label>Weight</label>
+        <div class="row">
+          <input id="u-kg" type="number" step="0.001" placeholder="kg">
+          <span>kg</span>
+        </div>
+        <div class="row" style="margin-top:8px">
+          <input id="u-lb" type="number" step="0.001" placeholder="lb">
+          <span>lb</span>
+        </div>
+      </div>
+      <div>
+        <label>Volume</label>
+        <div class="row">
+          <input id="u-cbm" type="number" step="0.0001" placeholder="CBM">
+          <span>CBM</span>
+        </div>
+        <div class="row" style="margin-top:8px">
+          <input id="u-cft" type="number" step="0.01" placeholder="cu ft">
+          <span>ft&sup3;</span>
+        </div>
+      </div>
+    </div>
+    <p class="warn" id="u-warn"></p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-links">
+    <a href="https://jayiacrylicgames.com" target="_blank" rel="noopener">jayiacrylicgames.com</a>
+    <a href="mailto:games@jayiacrylic.com">games@jayiacrylic.com</a>
+  </div>
+  <div>Acrylic board games, custom game pieces and OEM projects since 2004.</div>
+  <p class="note">
+    This toolkit gives indicative figures for planning only. Prices, densities, packaging and container capacities vary by material batch and by carrier,
+    so please treat the output as an estimate and confirm the final offer with our sales team. Developed by the JayiAcrylicGames team.
+  </p>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  function val(id) {
+    var el = document.getElementById(id);
+    if (!el) return 0;
+    var v = parseFloat(el.value);
+    return isFinite(v) ? v : 0;
+  }
+  function set(id, num, digits, unit) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var txt = (isFinite(num) ? num.toLocaleString("en-US", {
+      minimumFractionDigits: digits, maximumFractionDigits: digits
+    }) : "-");
+    el.innerHTML = txt + (unit ? "<small>" + unit + "</small>" : "");
+  }
+
+  /* 01 weight & material */
+  function calcWeight() {
+    var L = val("w-l"), W = val("w-w"), T = val("w-t"), Q = val("w-q"), D = val("w-d"), P = val("w-p");
+    var vol = (L / 10) * (W / 10) * (T / 10);          /* cm3 */
+    var unitG = vol * D;                               /* grams */
+    var totalKg = unitG * Q / 1000;
+    var cost = totalKg * P;
+    set("o-vol", vol, 2, " cm\u00B3");
+    set("o-unitg", unitG, 2, " g");
+    set("o-totkg", totalKg, 3, " kg");
+    set("o-matcost", cost, 2, " USD");
+    set("o-matunit", Q > 0 ? cost / Q : 0, 3, " USD");
+    document.getElementById("w-warn").textContent =
+      (D > 0 && (D < 1.15 || D > 1.22)) ? "Note: cast PMMA is usually 1.19-1.20 g/cm\u00B3; extruded sheet is close to 1.18." : "";
+  }
+
+  /* 02 quotation */
+  function calcQuote() {
+    var mat = val("q-mat"), proc = val("q-proc"), pack = val("q-pack");
+    var waste = val("q-waste"), margin = val("q-margin"), qty = val("q-qty");
+    var cost = (mat + proc + pack) * (1 + waste / 100);
+    var fob = cost * (1 + margin / 100);
+    set("o-cost", cost, 3, " USD");
+    set("o-fob", fob, 3, " USD");
+    set("o-order", fob * qty, 2, " USD");
+    set("o-profit", (fob - cost) * qty, 2, " USD");
+  }
+
+  /* 03 container */
+  function calcContainer() {
+    var L = val("c-l"), W = val("c-w"), H = val("c-h");
+    var per = val("c-n"), pw = val("c-pw");
+    var cap = parseFloat(document.getElementById("c-type").value) || 0;
+    var cbm = L * W * H / 1000000;
+    var cartons = cbm > 0 ? Math.floor(cap / cbm) : 0;
+    var pieces = cartons * per;
+    var tons = pieces * pw / 1000000;
+    set("o-cbm", cbm, 4, " CBM");
+    set("o-cartons", cartons, 0, " ctns");
+    set("o-pieces", pieces, 0, " pcs");
+    set("o-cargo", tons, 2, " t");
+    var msg = "";
+    if (cbm > 0) msg = "Space utilisation: " + (cbm * cartons).toFixed(1) + " of " + cap + " CBM used.";
+    if (tons > 26) msg += " Estimated cargo weight is above a typical ~26 t payload, check the limit with your forwarder.";
+    document.getElementById("c-warn").textContent = msg;
+  }
+
+  /* 04 converter */
+  function bindPair(aId, bId, factor) {
+    var a = document.getElementById(aId), b = document.getElementById(bId);
+    var lock = false;
+    function fromA() {
+      if (lock) return; lock = true;
+      var v = parseFloat(a.value);
+      b.value = isFinite(v) ? (v * factor).toFixed(4).replace(/\.?0+$/, "") : "";
+      lock = false;
+    }
+    function fromB() {
+      if (lock) return; lock = true;
+      var v = parseFloat(b.value);
+      a.value = isFinite(v) ? (v / factor).toFixed(4).replace(/\.?0+$/, "") : "";
+      lock = false;
+    }
+    a.addEventListener("input", fromA);
+    b.addEventListener("input", fromB);
+  }
+
+  var all = ["w-l","w-w","w-t","w-q","w-d","w-p","q-mat","q-proc","q-pack","q-waste","q-margin","q-qty",
+             "c-l","c-w","c-h","c-n","c-pw"];
+  all.forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("input", function () { calcWeight(); calcQuote(); calcContainer(); });
+  });
+  var sel = document.getElementById("c-type");
+  if (sel) sel.addEventListener("change", calcContainer);
+
+  bindPair("u-mm", "u-in", 1 / 25.4);
+  bindPair("u-kg", "u-lb", 2.2046226218);
+  bindPair("u-cbm", "u-cft", 35.3146667215);
+
+  calcWeight();
+  calcQuote();
+  calcContainer();
+})();
+</script>
+</body>
+</html>
