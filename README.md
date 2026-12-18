@@ -71,7 +71,7 @@ jayi-acrylic-tools/
 | --- | --- | --- |
 | Node.js | 18 or newer (20 LTS recommended) | Core tests, React / Vue dev servers, builds, Electron packaging |
 | Python | 3.9 or newer with tkinter | Desktop build and `.exe` packaging |
-| Flutter | 3.13 or newer (Dart 3) | Flutter build only |
+| Flutter | 3.24 or newer (Dart 3.4) | Flutter build only |
 
 The vanilla web build needs nothing but a browser. PyInstaller is installed automatically by the
 packaging script.
