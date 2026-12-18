@@ -240,6 +240,8 @@ distributors and game brands on OEM and ODM projects.
 
 ## FAQ
 
+### Toolkit
+
 **Are the figures a binding quotation?**
 No. Every build states that results are indicative planning values. Density, sheet price, packaging
 cost and container capacity vary by order, so confirm the final offer with the sales team.
@@ -255,6 +257,141 @@ office desktops where nothing else is installed.
 
 **Do I need to install anything to open the online builds?**
 No. The published Pages builds are static; the browser is enough.
+
+### Manufacturing and craftsmanship
+
+**Which processes do you run in your own plant?**
+Sheet cutting on laser and CNC, edge polishing, laser engraving, UV and screen printing, colour
+matching, bending, laminating and final assembly are all done in the Huizhou factory. Bought-in
+hardware such as hinges, latches, dice, bags and printed rulebooks is inspected on arrival before it
+enters a set.
+
+**Which acrylic do you work with?**
+Cast and extruded sheet in clear, colour, frosted, mirror and glitter finishes, most commonly between
+2 mm and 20 mm. PETG, PVC foam board and MDF backing are available where a project calls for them.
+
+**How is the artwork applied?**
+Laser engraving for marks that cannot wear off, UV printing for full-colour graphics and photographic
+detail, screen printing for solid colour on flat runs, plus inlay and foil work for premium sets.
+Lines thinner than 0.3 mm and very small text are reviewed in pre-production, because engraving can
+close them up.
+
+**Can you match our brand colour?**
+Yes. Send a Pantone reference or a physical sample; the colour is matched on both sheet and print,
+and the match is approved on a sample before the production run starts.
+
+**Can you reproduce an existing game or component?**
+Yes, from a sample, drawing or 3D file. Anything that cannot be reproduced faithfully - closed
+moulds, discontinued hardware, third-party artwork - is flagged before quoting rather than after.
+
+### Quality
+
+**What does your quality control actually cover?**
+Incoming sheet inspection, first-article approval against the drawing, in-process checks at cutting,
+engraving and printing, 100% visual inspection of printed and assembled parts, and AQL sampling of
+packed cartons before shipment. New packaging is drop tested before it is released.
+
+**What tolerances can you hold?**
+Tolerances are agreed per drawing at quotation and frozen on the first article, because they depend
+on thickness, part size and finishing. Press-fit joints, stacked parts and fine engraved lines are
+the cases where they are set tightest.
+
+**How are the parts protected in transit?**
+Masking film or PE film on polished faces, interleaving between stacked parts, individual bags where
+the set is retail packed, and cartons with corner protection. Retail-ready boxes can carry printing,
+hang tabs, barcodes and marketplace labels.
+
+**Do you supply material or compliance documents?**
+Sheet mill certificates and order-specific declarations can be provided on request. If your market
+needs a particular test, raise it at quotation stage so it can be scheduled into production instead
+of being discovered at the border.
+
+### Company
+
+**Who is JayiAcrylicGames?**
+JAYI ACRYLIC INDUSTRY LIMITED has produced acrylic games and components since 2004 - more than 20
+years - for importers, distributors and game brands. Production sits in Yangqiao, Boluo County,
+Huizhou, with the sales office in Jiangbei, Huizhou, Guangdong.
+
+**Are you a factory or a trading company?**
+A factory. Cutting, polishing, engraving, printing, assembly and packing are under one roof, so a
+design change goes to the production floor instead of to a subcontractor.
+
+**Do you do private label?**
+Yes. Product, packaging and documentation can carry your brand with no Jayi brand anywhere, and an
+NDA can be signed before drawings are shared.
+
+**What is the product range?**
+Acrylic mahjong sets, board games, game pieces and accessories, display stands and picture frames,
+and fully custom acrylic components - including the sort of OEM and ODM work that starts from a
+sketch and ends in a retail carton.
+
+### Pre-sales consultation
+
+**What do I need to send for a quotation?**
+Artwork or a drawing (AI, PDF, DXF or STEP), finished size and thickness, material and colour,
+quantity per SKU, packaging requirement, destination and required date. If all you have is a
+photograph, send it - the sales team will ask the questions that are missing.
+
+**How quickly will I hear back?**
+Enquiries are answered during Guangdong business hours (UTC+8), normally within one working day.
+Costing a new custom set with new packaging takes longer, because sheet yield and print setup have to
+be worked out line by line.
+
+**Can I see something before placing a production order?**
+Yes. A 3D render or dimensioned drawing comes first for form and fit, then a physical pre-production
+sample for material, colour and finish. Sample cost and lead time are quoted per project.
+
+**Can you check my numbers before I commit?**
+That is what this toolkit is for: sheet yield, cost per set, carton count and container loading. Take
+your figures into the enquiry and the sales team will confirm or correct them.
+
+### Low MOQ
+
+**What is your minimum order quantity?**
+MOQ is set per item rather than per company: it depends on material, thickness, finishing and
+packaging. Catalogue items and small trial runs are welcome, and the number is quoted line by line
+with your enquiry - ask for it and you get a figure, not a range.
+
+**Why can you run small orders?**
+Parts are cut and engraved from sheet, so a short run needs no mould and no full production setup.
+The same reason a single prototype is possible is the reason a trial order is possible.
+
+**Do small orders cost much more per unit?**
+Per-unit cost falls with volume mainly because of sheet yield and print setup, not machine time. Ask
+for pricing at two or three quantities, so the step is visible instead of assumed.
+
+**Can I combine items to build a first order?**
+Yes. A first order can mix items, colours and packaging versions as long as each line meets its own
+minimum. This is how most new buyers test a market before committing.
+
+**Is there a tooling or setup fee?**
+Cutting and engraving need no tooling. A setup charge applies only to print plates, hot-stamp dies
+and custom packaging.
+
+### After-sales service
+
+**What happens if something arrives damaged or wrong?**
+Photograph the carton, the shipping label and the affected parts, send them with the packing list,
+and the sales team will confirm replacement, remake or credit. Report it as soon as the carton is
+opened, so the cause can still be traced to packing, handling or production.
+
+**What is covered after delivery?**
+Manufacturing defects: wrong size, wrong colour, missing pieces, print or engraving errors and
+assembly faults. Damage caused by the carrier is handled with the freight party, and replacement
+parts are supplied at cost so the set can still be completed.
+
+**Can I reorder spare pieces later?**
+Yes. Replacement parts are made against the original drawing, so a set shipped this year can still be
+serviced next year, or after the next production run of that item.
+
+**What if my customers complain about the packaging?**
+Tell us what failed in the market. Packaging is the fastest thing to change and it is changed on the
+following run, which costs far less than handling the same complaint twice.
+
+**Where do I report a problem with the toolkit itself?**
+Open an issue on GitHub. Product, sample and order questions go to
+[games@jayiacrylic.com](mailto:games@jayiacrylic.com).
 
 ## License
 
