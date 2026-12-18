@@ -1,0 +1,20 @@
+name: jayi_acrylic_toolkit
+description: Flutter build of the Jayi Acrylic Trade Toolkit - acrylic weight, material cost, FOB quotation, container loading and unit conversion.
+publish_to: 'none'
+version: 2.0.0+1
+
+environment:
+  sdk: '>=2.19.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.1
+
+flutter:
+  uses-material-design: true
