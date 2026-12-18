@@ -1,3 +1,10 @@
+analyzer:
+  exclude:
+    - build/**
+  errors:
+    # The material.dart -> material_ui.dart migration only exists after Flutter 3.47.
+    # Keeping material.dart preserves compatibility with Flutter 3.24+.
+    deprecated_member_use: ignore
 include: package:flutter_lints/flutter.yaml
 
 linter:
